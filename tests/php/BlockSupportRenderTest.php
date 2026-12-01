@@ -18,9 +18,7 @@
  * lazily on the first Monkey\setUp() call in the process. Once any other
  * test in the same PHPUnit run has done that, those definitions are
  * permanent for the rest of the process — so the class below runs in an
- * isolated child process, with its own annotations (see there — this
- * file-level docblock is not itself read for annotations, since a
- * namespace/use statement sits between it and the class).
+ * isolated child process, with its own attributes (see there).
  *
  * Skips itself when no WordPress core checkout is discoverable (WP_CORE_DIR
  * env var, or wp-env's local cache), so `composer test` still passes with
@@ -31,13 +29,12 @@
 
 namespace Pikari\Tests\GutenbergModals;
 
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 use Pikari\GutenbergModals\BlockSupport;
 
 /**
- * @runTestsInSeparateProcesses
- * @preserveGlobalState disabled
- *
  * preserveGlobalState must be disabled alongside separate-process isolation:
  * PHPUnit's default is to replay the parent process's get_included_files()
  * list into the child, which re-includes wp-hook-functions.php there too if
@@ -46,6 +43,8 @@ use Pikari\GutenbergModals\BlockSupport;
  * Verified empirically (both the collision without this, and a clean run
  * with it) before relying on it — see the fix-round-2 report.
  */
+#[RunTestsInSeparateProcesses]
+#[PreserveGlobalState( false )]
 class BlockSupportRenderTest extends TestCase
 {
     protected function setUp(): void

@@ -9,10 +9,10 @@ namespace Pikari\Tests;
 
 use Brain\Monkey\Functions;
 use Pikari\GutenbergModals\ModalHandler;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\DataProvider;
 
-/**
- * @covers \Pikari\GutenbergModals\ModalHandler::validate_url
- */
+#[CoversMethod( ModalHandler::class, 'validate_url' )]
 class ModalHandlerTest extends TestCase {
 
 	/**
@@ -45,10 +45,10 @@ class ModalHandlerTest extends TestCase {
 	 * a local environment — so external URL modals silently did nothing on every
 	 * production site.
 	 *
-	 * @dataProvider public_url_provider
 	 *
 	 * @param string $url A URL that should be allowed.
 	 */
+	#[DataProvider( 'public_url_provider' )]
 	public function test_public_hosts_validate_in_production( string $url ): void {
 		$this->stub_wordpress( 'production' );
 
@@ -76,10 +76,10 @@ class ModalHandlerTest extends TestCase {
 	/**
 	 * Genuinely local and private hosts stay blocked in production.
 	 *
-	 * @dataProvider local_url_provider
 	 *
 	 * @param string $url A URL that should be rejected.
 	 */
+	#[DataProvider( 'local_url_provider' )]
 	public function test_local_hosts_are_rejected_in_production( string $url ): void {
 		$this->stub_wordpress( 'production' );
 
