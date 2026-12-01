@@ -29,16 +29,17 @@
 
 namespace Pikari\Tests\GutenbergModals;
 
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 use Pikari\GutenbergModals\GroupModalTriggerSupport;
 
 /**
- * @runTestsInSeparateProcesses
- * @preserveGlobalState disabled
- *
  * See BlockSupportRenderTest.php's class docblock — preserveGlobalState must
  * be disabled alongside separate-process isolation for the same reason.
  */
+#[RunTestsInSeparateProcesses]
+#[PreserveGlobalState( false )]
 class GroupModalTriggerSupportRenderTest extends TestCase
 {
     protected function setUp(): void
