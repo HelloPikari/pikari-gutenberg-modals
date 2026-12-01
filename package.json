@@ -1,6 +1,6 @@
 {
 	"name": "pikari-gutenberg-modals",
-	"version": "2.4.1",
+	"version": "2.4.2",
 	"description": "Accessible modal dialogs for the WordPress block editor",
 	"author": "Pikari Inc. <development@pikari.io>",
 	"homepage": "https://pikari.io",
@@ -35,19 +35,19 @@
 		"wp-env": "wp-env start --xdebug"
 	},
 	"devDependencies": {
-		"@playwright/test": "^1.64.1",
-		"@wordpress/e2e-test-utils-playwright": "^3.1.0",
+		"@playwright/test": "^1.65.1",
+		"@wordpress/e2e-test-utils-playwright": "^3.3.0",
 		"@wordpress/env": "latest",
 		"@wordpress/escape-html": "^3.57.0",
 		"@wordpress/icons": "latest",
 		"@wordpress/interactivity": "^7.0.0",
 		"@wordpress/scripts": "^36.1.0",
-		"globals": "^17.13.0",
+		"globals": "^17.14.0",
 		"husky": "latest",
 		"jsdom": "^30.1.3",
 		"lint-staged": "latest",
-		"vite": "^8.3.5",
-		"vitest": "^5.0.5"
+		"vite": "^8.4.0",
+		"vitest": "^5.1.2"
 	},
 	"lint-staged": {
 		"*.php": [
