@@ -37,7 +37,7 @@
 	"devDependencies": {
 		"@playwright/test": "^1.65.1",
 		"@wordpress/e2e-test-utils-playwright": "^3.3.0",
-		"@wordpress/env": "latest",
+		"@wordpress/env": "^10.39.0",
 		"@wordpress/escape-html": "^3.57.0",
 		"@wordpress/icons": "latest",
 		"@wordpress/interactivity": "^7.0.0",
